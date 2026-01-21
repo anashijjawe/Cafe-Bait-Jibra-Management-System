@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="22"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.finalbaytjabraproject1111.controller.ReportsController"
+      stylesheets="@style.css"
+      prefWidth="1100" prefHeight="700">
+
+    <VBox spacing="16" maxWidth="1050" styleClass="card">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Reports" styleClass="title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Back" styleClass="secondary" onAction="#goBack"/>
+        </HBox>
+
+        <!-- Filters -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="From:"/>
+            <DatePicker fx:id="fromDatePicker"/>
+            <Label text="To:"/>
+            <DatePicker fx:id="toDatePicker"/>
+            <Button text="Refresh" onAction="#refreshAll"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="Tip: choose date range for accurate revenue."/>
+        </HBox>
+
+        <Separator/>
+
+        <!-- KPI Cards -->
+        <GridPane hgap="14" vgap="14">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33"/>
+                <ColumnConstraints percentWidth="33"/>
+                <ColumnConstraints percentWidth="34"/>
+            </columnConstraints>
+
+            <VBox spacing="6" styleClass="card" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <Label text="Total Revenue (PAID)"/>
+                <Label fx:id="totalRevenueLabel" text="0.00" styleClass="title"/>
+            </VBox>
+
+            <VBox spacing="6" styleClass="card" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                <Label text="Cafe Revenue"/>
+                <Label fx:id="cafeRevenueLabel" text="0.00" styleClass="title"/>
+            </VBox>
+
+            <VBox spacing="6" styleClass="card" GridPane.rowIndex="0" GridPane.columnIndex="2">
+                <Label text="Printing Revenue"/>
+                <Label fx:id="printingRevenueLabel" text="0.00" styleClass="title"/>
+            </VBox>
+        </GridPane>
+
+        <Separator/>
+
+        <!-- Tables -->
+        <TabPane prefHeight="430">
+            <tabs>
+
+                <Tab text="Service Summary">
+                    <VBox spacing="12" style="-fx-padding:12;">
+                        <TableView fx:id="serviceTable" prefHeight="360">
+                            <columns>
+                                <TableColumn fx:id="svcNameCol" text="Service" prefWidth="200"/>
+                                <TableColumn fx:id="svcOrdersCol" text="Orders Count" prefWidth="160"/>
+                                <TableColumn fx:id="svcRevenueCol" text="Revenue (PAID)" prefWidth="200"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Top Cafe Items">
+                    <VBox spacing="12" style="-fx-padding:12;">
+                        <TableView fx:id="topItemsTable" prefHeight="360">
+                            <columns>
+                                <TableColumn fx:id="itemNameCol" text="Item" prefWidth="320"/>
+                                <TableColumn fx:id="itemQtyCol" text="Sold Qty" prefWidth="140"/>
+                                <TableColumn fx:id="itemRevenueCol" text="Revenue Est." prefWidth="180"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Top Customers">
+                    <VBox spacing="12" style="-fx-padding:12;">
+                        <TableView fx:id="topCustomersTable" prefHeight="360">
+                            <columns>
+                                <TableColumn fx:id="custNameCol" text="Customer" prefWidth="260"/>
+                                <TableColumn fx:id="custPhoneCol" text="Phone" prefWidth="170"/>
+                                <TableColumn fx:id="custOrdersCol" text="Orders" prefWidth="120"/>
+                                <TableColumn fx:id="custSpentCol" text="Total Spent (PAID)" prefWidth="200"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+            </tabs>
+        </TabPane>
+
+    </VBox>
+</VBox>

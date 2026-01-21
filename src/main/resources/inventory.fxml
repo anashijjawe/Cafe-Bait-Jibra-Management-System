@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="22"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.finalbaytjabraproject1111.controller.InventoryController"
+      stylesheets="@style.css"
+      prefWidth="1100" prefHeight="650">
+
+    <VBox spacing="18" maxWidth="1040" styleClass="card">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Inventory - Main Warehouse" styleClass="title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Back" styleClass="secondary" onAction="#goBack"/>
+        </HBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Search:"/>
+            <TextField fx:id="searchField" promptText="Type name/category..." prefWidth="320"/>
+
+            <Label text="Category:"/>
+            <ComboBox fx:id="categoryFilterBox" prefWidth="180" promptText="All"/>
+
+            <CheckBox fx:id="onlyAvailableBox" text="Only Available Items"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Refresh" styleClass="secondary" onAction="#refresh"/>
+        </HBox>
+
+        <TableView fx:id="table" prefHeight="360">
+            <columns>
+                <TableColumn fx:id="itemIdCol" text="Item ID" prefWidth="80"/>
+                <TableColumn fx:id="itemNameCol" text="Name" prefWidth="260"/>
+                <TableColumn fx:id="categoryCol" text="Category" prefWidth="160"/>
+                <TableColumn fx:id="priceCol" text="Price" prefWidth="110"/>
+                <TableColumn fx:id="availableCol" text="Available" prefWidth="110"/>
+                <TableColumn fx:id="qtyCol" text="Qty (Main WH)" prefWidth="140"/>
+                <TableColumn fx:id="updatedCol" text="Last Updated" prefWidth="170"/>
+            </columns>
+        </TableView>
+
+        <Separator/>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Selected Item:"/>
+            <Label fx:id="selectedLabel" text="(none)"/>
+
+            <Pane HBox.hgrow="ALWAYS"/>
+
+            <Label text="New Quantity:"/>
+            <TextField fx:id="newQtyField" promptText="e.g. 50" prefWidth="120"/>
+            <Button text="Set Qty" onAction="#setQuantity"/>
+
+            <Label text="Adjust:"/>
+            <TextField fx:id="deltaField" promptText="+10 / -5" prefWidth="120"/>
+            <Button text="Apply" styleClass="secondary" onAction="#adjustQuantity"/>
+        </HBox>
+
+    </VBox>
+</VBox>

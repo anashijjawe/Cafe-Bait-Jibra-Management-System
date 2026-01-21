@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="22"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.finalbaytjabraproject1111.controller.CafeOrderController"
+      stylesheets="@style.css"
+      prefWidth="1000" prefHeight="650">
+
+    <VBox spacing="18" maxWidth="950" styleClass="card">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Create Cafe Order" styleClass="title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Back" styleClass="secondary" onAction="#goBack"/>
+        </HBox>
+
+        <!-- Customer selection -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Customer:"/>
+            <ComboBox fx:id="customerBox" prefWidth="350" promptText="Select customer"/>
+            <Button text="Refresh" styleClass="secondary" onAction="#refreshCustomers"/>
+        </HBox>
+
+        <Separator/>
+
+        <!-- Menu item selection -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Item:"/>
+            <ComboBox fx:id="menuItemBox" prefWidth="350" promptText="Select menu item"/>
+            <Label text="Qty:"/>
+            <TextField fx:id="qtyField" promptText="1" prefWidth="80"/>
+            <Button text="Add to Cart" onAction="#addToCart"/>
+        </HBox>
+
+        <!-- Cart table -->
+        <TableView fx:id="cartTable" prefHeight="280">
+            <columns>
+                <TableColumn fx:id="cartItemCol" text="Item" prefWidth="340"/>
+                <TableColumn fx:id="cartPriceCol" text="Price" prefWidth="120"/>
+                <TableColumn fx:id="cartQtyCol" text="Qty" prefWidth="90"/>
+                <TableColumn fx:id="cartSubCol" text="Subtotal" prefWidth="140"/>
+            </columns>
+        </TableView>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button text="Remove Selected" styleClass="secondary" onAction="#removeSelected"/>
+            <Button text="Clear Cart" styleClass="secondary" onAction="#clearCart"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="Total:"/>
+            <Label fx:id="totalLabel" text="0.00" styleClass="title"/>
+        </HBox>
+
+        <Separator/>
+
+        <!-- Payment -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Payment Method:"/>
+            <ComboBox fx:id="paymentMethodBox" prefWidth="200" promptText="CASH / CARD"/>
+            <Button text="Create Order" onAction="#createOrder"/>
+        </HBox>
+
+    </VBox>
+</VBox>

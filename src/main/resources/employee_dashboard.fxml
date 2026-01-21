@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="22"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.finalbaytjabraproject1111.controller.EmployeeDashboardController"
+      stylesheets="@style.css"
+      prefWidth="900" prefHeight="600">
+
+    <VBox spacing="20" maxWidth="860" styleClass="card">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Employee Dashboard" styleClass="title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Logout" styleClass="secondary" onAction="#handleLogout"/>
+        </HBox>
+
+        <Label text="Choose a module:" styleClass="subtitle"/>
+
+        <GridPane hgap="16" vgap="16">
+            <Button text="Customers" onAction="#openCustomers" prefWidth="200"/>
+            <Button text="Create Cafe Order" onAction="#openOrders" prefWidth="200"/>
+            <Button text="Study Reservations" onAction="#openStudy" prefWidth="200"/>
+            <Button text="Printing Orders" onAction="#openPrinting" prefWidth="200"/>
+        </GridPane>
+
+        <Label text="(Manager-only modules like Inventory/Suppliers/Reports are hidden.)" styleClass="hint"/>
+
+    </VBox>
+</VBox>

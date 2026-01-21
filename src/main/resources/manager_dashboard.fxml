@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="22"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.finalbaytjabraproject1111.controller.ManagerDashboardController"
+      stylesheets="@style.css"
+      prefWidth="900" prefHeight="600">
+
+    <VBox spacing="20" maxWidth="860" styleClass="card">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Manager Dashboard" styleClass="title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Logout" styleClass="secondary" onAction="#handleLogout"/>
+        </HBox>
+
+        <!-- احذفها بعد ما تخلص -->
+        <!-- <Label text="VERSION 999 - ROOT RESOURCES FILE" style="-fx-text-fill:red; -fx-font-size:16;"/> -->
+
+        <Label text="Choose a module:" styleClass="subtitle"/>
+
+        <VBox spacing="14" maxWidth="320">
+            <Button text="Customers" styleClass="primary" onAction="#openCustomers"/>
+            <Button text="Employees" styleClass="primary" onAction="#openEmployees"/>
+            <Button text="Menu Items" styleClass="primary" onAction="#openMenuItems"/>
+            <Button text="Cafe Orders" styleClass="primary" onAction="#openOrders"/>
+            <Button text="Study Reservations" styleClass="primary" onAction="#openStudy"/>
+            <Button text="Printing Orders" styleClass="primary" onAction="#openPrinting"/>
+            <Button text="Inventory" styleClass="primary" onAction="#openInventory"/>
+            <Button text="Suppliers" styleClass="primary" onAction="#openSuppliers"/>
+            <Button text="Purchasing" styleClass="primary" onAction="#openPurchasing"/>
+            <Button text="Reports" styleClass="primary" onAction="#openReports"/>
+        </VBox>
+
+
+        <Label text="(We will add Study/Printing/Inventory later.)" styleClass="hint"/>
+
+    </VBox>
+</VBox>

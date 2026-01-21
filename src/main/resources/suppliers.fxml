@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="22"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.finalbaytjabraproject1111.controller.SupplierController"
+      stylesheets="@style.css"
+      prefWidth="1000" prefHeight="650">
+
+    <VBox spacing="18" maxWidth="950" styleClass="card">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Suppliers" styleClass="title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Back" styleClass="secondary" onAction="#handleBack"/>
+            <Button text="Logout" styleClass="secondary" onAction="#handleLogout"/>
+        </HBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Search:"/>
+            <TextField fx:id="searchField" promptText="Company / Contact / Phone / Email" prefWidth="420"/>
+            <Button text="Refresh" styleClass="secondary" onAction="#refresh"/>
+        </HBox>
+
+        <TableView fx:id="table" prefHeight="320">
+            <columns>
+                <TableColumn fx:id="idCol" text="ID" prefWidth="70"/>
+                <TableColumn fx:id="companyCol" text="Company" prefWidth="220"/>
+                <TableColumn fx:id="contactCol" text="Contact" prefWidth="160"/>
+                <TableColumn fx:id="phoneCol" text="Phone" prefWidth="140"/>
+                <TableColumn fx:id="emailCol" text="Email" prefWidth="220"/>
+                <TableColumn fx:id="typeCol" text="Type" prefWidth="120"/>
+            </columns>
+        </TableView>
+
+        <Separator/>
+
+        <GridPane hgap="14" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="18"/>
+                <ColumnConstraints percentWidth="32"/>
+                <ColumnConstraints percentWidth="18"/>
+                <ColumnConstraints percentWidth="32"/>
+            </columnConstraints>
+
+            <Label text="Company:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="companyField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Supplier Type:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="typeBox" promptText="Select type" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Contact:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="contactField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Phone:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="phoneField" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Email:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="emailField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <HBox spacing="16" alignment="CENTER_LEFT">
+            <Button text="Add" onAction="#addSupplier"/>
+            <Button text="Update" styleClass="secondary" onAction="#updateSupplier"/>
+            <Button text="Delete" styleClass="secondary" onAction="#deleteSupplier"/>
+            <Button text="Clear" styleClass="secondary" onAction="#clearForm"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Open Purchasing" onAction="#openPurchasing"/>
+        </HBox>
+
+    </VBox>
+</VBox>

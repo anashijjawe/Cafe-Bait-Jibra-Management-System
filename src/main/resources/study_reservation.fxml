@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="22"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.finalbaytjabraproject1111.controller.StudyReservationController"
+      stylesheets="@style.css"
+      prefWidth="1000" prefHeight="650">
+
+    <VBox spacing="18" maxWidth="950" styleClass="card">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Study Reservations" styleClass="title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Back" styleClass="secondary" onAction="#goBack"/>
+        </HBox>
+
+        <!-- Top form -->
+        <GridPane hgap="12" vgap="12">
+            <Label text="Customer:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="customerBox" prefWidth="360" promptText="Select customer"
+                      GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Button text="Refresh" styleClass="secondary" onAction="#refreshCustomers"
+                    GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+
+            <Label text="Room Type:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="roomTypeBox" prefWidth="220" promptText="Select type"
+                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Duration (hours):" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="hoursField" promptText="1" prefWidth="100"
+                       GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Start Date:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="startDatePicker" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Start Time (HH:mm):" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <TextField fx:id="startTimeField" promptText="14:00" prefWidth="120"
+                       GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+            <Label text="Payment:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="paymentMethodBox" prefWidth="180" promptText="CASH / CARD"
+                      GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Estimated Total:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+            <Label fx:id="totalLabel" text="0.00" styleClass="title"
+                   GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+        </GridPane>
+
+        <HBox spacing="12">
+            <Button text="Check Availability" styleClass="secondary" onAction="#checkAvailability"/>
+            <Button text="Create Reservation" onAction="#createReservation"/>
+        </HBox>
+
+        <Separator/>
+
+        <!-- Recent reservations table -->
+        <Label text="Recent Reservations" styleClass="subtitle"/>
+        <TableView fx:id="table" prefHeight="260">
+            <columns>
+                <TableColumn fx:id="orderIdCol" text="OrderID" prefWidth="90"/>
+                <TableColumn fx:id="customerCol" text="Customer" prefWidth="220"/>
+                <TableColumn fx:id="roomTypeCol" text="Room Type" prefWidth="140"/>
+                <TableColumn fx:id="roomIdCol" text="RoomID" prefWidth="80"/>
+                <TableColumn fx:id="startCol" text="Start" prefWidth="180"/>
+                <TableColumn fx:id="endCol" text="End" prefWidth="180"/>
+                <TableColumn fx:id="amountCol" text="Paid" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+    </VBox>
+</VBox>

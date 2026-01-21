@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="22"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.finalbaytjabraproject1111.controller.CafeOrdersController"
+      stylesheets="@style.css"
+      prefWidth="1000" prefHeight="650">
+
+    <VBox spacing="18" maxWidth="950" styleClass="card">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Cafe Orders" styleClass="title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Back" styleClass="secondary" onAction="#goBack"/>
+            <Button text="Logout" styleClass="secondary" onAction="#handleLogout"/>
+        </HBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Search:"/>
+            <TextField fx:id="searchField" promptText="OrderID or Customer name" prefWidth="320"/>
+            <Button text="Refresh" styleClass="secondary" onAction="#refresh"/>
+        </HBox>
+
+        <TableView fx:id="table" prefHeight="420">
+            <columns>
+                <TableColumn fx:id="idCol" text="Order ID" prefWidth="90"/>
+                <TableColumn fx:id="dateCol" text="Date/Time" prefWidth="180"/>
+                <TableColumn fx:id="customerCol" text="Customer" prefWidth="220"/>
+                <TableColumn fx:id="statusCol" text="Status" prefWidth="120"/>
+                <TableColumn fx:id="payMethodCol" text="Pay Method" prefWidth="120"/>
+                <TableColumn fx:id="payStatusCol" text="Pay Status" prefWidth="120"/>
+                <TableColumn fx:id="totalCol" text="Total" prefWidth="90"/>
+            </columns>
+        </TableView>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button text="View Items" onAction="#viewItems"/>
+        </HBox>
+
+    </VBox>
+</VBox>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="22"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.finalbaytjabraproject1111.controller.PurchasingController"
+      stylesheets="@style.css"
+      prefWidth="1100" prefHeight="700">
+
+    <VBox spacing="18" maxWidth="1050" styleClass="card">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Purchasing (Supply Orders)" styleClass="title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Back" styleClass="secondary" onAction="#handleBack"/>
+            <Button text="Logout" styleClass="secondary" onAction="#handleLogout"/>
+        </HBox>
+
+        <GridPane hgap="14" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="15"/>
+                <ColumnConstraints percentWidth="35"/>
+                <ColumnConstraints percentWidth="15"/>
+                <ColumnConstraints percentWidth="35"/>
+            </columnConstraints>
+
+            <Label text="Supplier:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="supplierBox" promptText="Select supplier" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Warehouse:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="warehouseBox" promptText="Select warehouse" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Status:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="statusBox" promptText="ISSUED / DELIVERED / CANCELLED" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Order Date:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <DatePicker fx:id="orderDatePicker" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Delivery Date:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <DatePicker fx:id="deliveryDatePicker" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+        </GridPane>
+
+        <Separator/>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Menu Item:"/>
+            <ComboBox fx:id="menuItemBox" prefWidth="420" promptText="Select item"/>
+            <Label text="Qty:"/>
+            <TextField fx:id="qtyField" prefWidth="90" promptText="e.g. 10"/>
+            <Label text="Unit Cost:"/>
+            <TextField fx:id="unitCostField" prefWidth="120" promptText="e.g. 2.50"/>
+            <Button text="Add Item" onAction="#addItemToOrder"/>
+        </HBox>
+
+        <TableView fx:id="itemsTable" prefHeight="260">
+            <columns>
+                <TableColumn fx:id="itemNameCol" text="Item" prefWidth="420"/>
+                <TableColumn fx:id="qtyCol" text="Qty" prefWidth="120"/>
+                <TableColumn fx:id="unitCostCol" text="Unit Cost" prefWidth="150"/>
+                <TableColumn fx:id="subTotalCol" text="Subtotal" prefWidth="160"/>
+            </columns>
+        </TableView>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button text="Remove Selected" styleClass="secondary" onAction="#removeSelected"/>
+            <Button text="Clear Items" styleClass="secondary" onAction="#clearItems"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="Order Total:"/>
+            <Label fx:id="totalLabel" text="0.00" styleClass="title"/>
+        </HBox>
+
+        <HBox spacing="16" alignment="CENTER_LEFT">
+            <Button text="Create Supply Order" onAction="#createSupplyOrder"/>
+            <Button text="Clear Form" styleClass="secondary" onAction="#clearForm"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="Note: Inventory increases only when Status = DELIVERED" styleClass="hint"/>
+        </HBox>
+
+    </VBox>
+</VBox>
